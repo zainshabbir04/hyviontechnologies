@@ -4,10 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 export const HERO_BANNER_BACKGROUNDS = [
-  { src: "/hero/banner-01.webp", position: "object-[65%_center] sm:object-center" },
   { src: "/hero/banner-02.webp", position: "object-center" },
-  { src: "/hero/banner-03.webp", position: "object-center" },
-  { src: "/hero/banner-04.webp", position: "object-[60%_center] sm:object-center" },
   { src: "/hero/banner-05.webp", position: "object-[60%_center] sm:object-center" },
   { src: "/hero/banner-06.webp", position: "object-center" },
   { src: "/hero/banner-07.webp", position: "object-center" },
