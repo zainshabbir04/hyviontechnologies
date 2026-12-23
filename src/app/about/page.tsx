@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, Compass, Target } from "lucide-react";
 import { ImageReveal, Reveal, TextReveal } from "@/components/MotionPrimitives";
 import { CTASection } from "@/components/CTASection";
 import { SITE_CONFIG, WHY_CHOOSE_ITEMS } from "@/data/site";
@@ -141,33 +141,109 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission & Vision — Clean Ruled Two-Column Split */}
-      <section className="bg-[#F3FBFF] py-20 sm:py-24 border-t border-b border-[#06162D]/10">
+      {/* Mission & Vision — Contrasting Two-Card Editorial Showcase */}
+      <section className="bg-[#F3FBFF] py-16 sm:py-24 border-t border-b border-[#06162D]/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 md:grid-cols-2 md:divide-x md:divide-[#06162D]/12">
-            <div className="space-y-4 md:pr-10">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
-                Our Mission
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#06162D]">
-                Build Digital Products That Serve Real Business Goals
-              </h2>
-              <p className="text-base leading-relaxed text-[#06162D]/78">
-                To deliver thoughtfully designed websites, online stores, and search strategies that strengthen brand credibility, simplify customer journeys, and stay dependable as businesses grow.
-              </p>
-            </div>
+          <Reveal className="max-w-2xl mb-10 sm:mb-12">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
+              Direction &amp; Purpose
+            </p>
+            <h2 className="mt-2.5 text-3xl font-semibold text-[#06162D] sm:text-4xl leading-[1.15]">
+              Built on Purpose. Focused on the Long Run.
+            </h2>
+          </Reveal>
 
-            <div className="space-y-4 md:pl-10">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
-                Our Vision
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#06162D]">
-                A Trusted Long-Term Partner for Modern Organizations
-              </h2>
-              <p className="text-base leading-relaxed text-[#06162D]/78">
-                To be known as a dependable technology partner—recognized for clean software engineering, transparent collaboration, and digital work that ages well.
-              </p>
-            </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {/* Mission Card — Crisp White Elevated Card */}
+            <Reveal>
+              <div className="relative h-full overflow-hidden rounded-2xl border border-[#06162D]/12 bg-white p-6 sm:p-9 shadow-[0_16px_45px_-28px_rgba(6,22,45,0.28)] flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#0F6FE0]/45">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0F6FE0] to-[#00D9FF]"
+                />
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#168BFF]/25 bg-[#E6F7FF] text-[#0B5CC2]">
+                      <Target className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-md bg-[#E6F7FF] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0B5CC2]">
+                      01 / Our Mission
+                    </span>
+                  </div>
+                  <h3 className="text-2xl sm:text-[1.7rem] font-semibold text-[#06162D] leading-snug">
+                    Build Digital Products That Serve Real Business Goals
+                  </h3>
+                  <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/78">
+                    To deliver thoughtfully designed websites, online stores, and search strategies that strengthen brand credibility, simplify customer journeys, and stay dependable as businesses grow.
+                  </p>
+                </div>
+
+                <ul className="space-y-2.5 border-t border-[#06162D]/10 pt-5 text-sm text-[#06162D]/82">
+                  {[
+                    "Fast, mobile-first websites and custom online stores",
+                    "Clear user journeys designed around real customer inquiries",
+                    "Clean code and technical SEO foundations from day one",
+                  ].map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <Check className="h-4 w-4 shrink-0 text-[#0B5CC2] mt-0.5" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+
+            {/* Vision Card — Signature Deep Navy Card */}
+            <Reveal delay={0.05}>
+              <div className="relative h-full overflow-hidden rounded-2xl border border-[#8EDBFF]/20 bg-[#06162D] p-6 sm:p-9 text-white shadow-[0_20px_50px_-28px_rgba(6,22,45,0.65)] flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#00D9FF]/45">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#00D9FF] to-[#168BFF]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-25"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(142,219,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(142,219,255,0.12) 1px, transparent 1px)",
+                    backgroundSize: "48px 48px",
+                    maskImage:
+                      "radial-gradient(ellipse 80% 70% at 85% 20%, #000 10%, transparent 100%)",
+                    WebkitMaskImage:
+                      "radial-gradient(ellipse 80% 70% at 85% 20%, #000 10%, transparent 100%)",
+                  }}
+                />
+                <div className="relative z-10 space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#8EDBFF]/25 bg-[#0B2242] text-[#00D9FF]">
+                      <Compass className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-md border border-[#8EDBFF]/25 bg-[#0B2242] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#8EDBFF]">
+                      02 / Our Vision
+                    </span>
+                  </div>
+                  <h3 className="text-2xl sm:text-[1.7rem] font-semibold text-white leading-snug">
+                    A Trusted Long-Term Partner for Modern Organizations
+                  </h3>
+                  <p className="text-sm sm:text-base leading-relaxed text-[#E6F7FF]/82">
+                    To be known as a dependable technology partner—recognized for clean software engineering, transparent collaboration, and digital work that ages well.
+                  </p>
+                </div>
+
+                <ul className="relative z-10 space-y-2.5 border-t border-[#8EDBFF]/15 pt-5 text-sm text-[#E6F7FF]/85">
+                  {[
+                    "Maintainable architecture built to evolve with your business",
+                    "Written scope, transparent pricing, and honest communication",
+                    "Full source-code ownership and dependable post-launch care",
+                  ].map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <Check className="h-4 w-4 shrink-0 text-[#00D9FF] mt-0.5" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
