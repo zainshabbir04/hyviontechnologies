@@ -141,6 +141,37 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Mission & Vision — Clean Ruled Two-Column Split */}
+      <section className="bg-[#F3FBFF] py-20 sm:py-24 border-t border-b border-[#06162D]/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 md:grid-cols-2 md:divide-x md:divide-[#06162D]/12">
+            <div className="space-y-4 md:pr-10">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
+                Our Mission
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#06162D]">
+                Build Digital Products That Serve Real Business Goals
+              </h2>
+              <p className="text-base leading-relaxed text-[#06162D]/78">
+                To deliver thoughtfully designed websites, online stores, and search strategies that strengthen brand credibility, simplify customer journeys, and stay dependable as businesses grow.
+              </p>
+            </div>
+
+            <div className="space-y-4 md:pl-10">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
+                Our Vision
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#06162D]">
+                A Trusted Long-Term Partner for Modern Organizations
+              </h2>
+              <p className="text-base leading-relaxed text-[#06162D]/78">
+                To be known as a dependable technology partner—recognized for clean software engineering, transparent collaboration, and digital work that ages well.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Leadership — CEO & Founder (Clean Editorial Spread, No Neon Blobs) */}
       <section className="bg-[#06162D] py-20 sm:py-28 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -196,37 +227,6 @@ export default function AboutPage() {
                 </Link>
               </div>
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission & Vision — Clean Ruled Two-Column Split */}
-      <section className="bg-[#F3FBFF] py-20 sm:py-24 border-b border-[#06162D]/10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 md:grid-cols-2 md:divide-x md:divide-[#06162D]/12">
-            <div className="space-y-4 md:pr-10">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
-                Our Mission
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#06162D]">
-                Build Digital Products That Serve Real Business Goals
-              </h2>
-              <p className="text-base leading-relaxed text-[#06162D]/78">
-                To deliver thoughtfully designed websites, online stores, and search strategies that strengthen brand credibility, simplify customer journeys, and stay dependable as businesses grow.
-              </p>
-            </div>
-
-            <div className="space-y-4 md:pl-10">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#168BFF]">
-                Our Vision
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#06162D]">
-                A Trusted Long-Term Partner for Modern Organizations
-              </h2>
-              <p className="text-base leading-relaxed text-[#06162D]/78">
-                To be known as a dependable technology partner—recognized for clean software engineering, transparent collaboration, and digital work that ages well.
-              </p>
-            </div>
           </div>
         </div>
       </section>
