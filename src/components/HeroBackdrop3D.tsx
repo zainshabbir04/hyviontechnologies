@@ -29,27 +29,48 @@ interface Vec3 {
 
 const SLIDE_PALETTES = [
   {
+    // 1. Brand — Blueprint to Live (Electric Blue & Cyan)
     primary: [22, 139, 255] as [number, number, number],
     accent: [0, 217, 255] as [number, number, number],
-    tertiary: [99, 102, 241] as [number, number, number],
-    orbA: "rgba(22, 139, 255, 0.34)",
-    orbB: "rgba(0, 217, 255, 0.24)",
-    orbC: "rgba(99, 102, 241, 0.20)",
+    tertiary: [142, 219, 255] as [number, number, number],
+    orbA: "rgba(22, 139, 255, 0.30)",
+    orbB: "rgba(0, 217, 255, 0.22)",
+    orbC: "rgba(15, 111, 224, 0.18)",
   },
   {
+    // 2. Stores — The Live Store (Cyan & Teal)
     primary: [0, 217, 255] as [number, number, number],
     accent: [20, 184, 166] as [number, number, number],
     tertiary: [22, 139, 255] as [number, number, number],
-    orbA: "rgba(0, 217, 255, 0.32)",
-    orbB: "rgba(20, 184, 166, 0.24)",
-    orbC: "rgba(22, 139, 255, 0.22)",
+    orbA: "rgba(0, 217, 255, 0.28)",
+    orbB: "rgba(20, 184, 166, 0.22)",
+    orbC: "rgba(22, 139, 255, 0.18)",
   },
   {
+    // 3. SEO — Climb the Search (Sky Blue & Cyan)
     primary: [56, 189, 248] as [number, number, number],
+    accent: [0, 217, 255] as [number, number, number],
+    tertiary: [22, 139, 255] as [number, number, number],
+    orbA: "rgba(56, 189, 248, 0.28)",
+    orbB: "rgba(0, 217, 255, 0.22)",
+    orbC: "rgba(15, 111, 224, 0.20)",
+  },
+  {
+    // 4. Work — Real Work (Deep Royal Blue & Sky)
+    primary: [15, 111, 224] as [number, number, number],
+    accent: [142, 219, 255] as [number, number, number],
+    tertiary: [0, 217, 255] as [number, number, number],
+    orbA: "rgba(15, 111, 224, 0.32)",
+    orbB: "rgba(142, 219, 255, 0.20)",
+    orbC: "rgba(0, 217, 255, 0.16)",
+  },
+  {
+    // 5. Pricing — Clear Pricing (Electric Blue & Soft Indigo)
+    primary: [22, 139, 255] as [number, number, number],
     accent: [99, 102, 241] as [number, number, number],
     tertiary: [0, 217, 255] as [number, number, number],
-    orbA: "rgba(56, 189, 248, 0.32)",
-    orbB: "rgba(99, 102, 241, 0.28)",
+    orbA: "rgba(22, 139, 255, 0.28)",
+    orbB: "rgba(99, 102, 241, 0.22)",
     orbC: "rgba(0, 217, 255, 0.20)",
   },
 ];

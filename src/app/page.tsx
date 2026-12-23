@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const [webDev, ecommerce, shopify, wordpress, seo, marketing] = SERVICES;
+  const [webDev, ecommerce, ...otherServices] = SERVICES;
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -354,7 +354,7 @@ export default function HomePage() {
 
             {/* Row 2: Ruled Editorial Directory */}
             <StaggerContainer className="rounded-2xl bg-white border border-[#06162D]/10 divide-y divide-[#06162D]/10">
-              {[shopify, wordpress, seo, marketing].map((service) => (
+              {otherServices.map((service) => (
                 <StaggerItem
                   key={service.slug}
                   className="group grid gap-3 sm:gap-5 p-4 sm:p-7 lg:grid-cols-12 lg:items-center transition-colors hover:bg-[#F3FBFF]/75"

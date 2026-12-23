@@ -18,7 +18,7 @@ const STATIC_ROUTE_DATES: Record<string, string> = {
   "/terms-and-conditions": "2026-12-19",
 };
 
-const SERVICES_LAST_MODIFIED = new Date("2026-12-19");
+const SERVICES_LAST_MODIFIED = new Date("2026-12-23");
 const PORTFOLIO_LAST_MODIFIED = new Date("2026-12-22");
 
 export default function sitemap(): MetadataRoute.Sitemap {

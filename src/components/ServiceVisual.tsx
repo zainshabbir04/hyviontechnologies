@@ -1,6 +1,7 @@
 ﻿import {
   Check,
   Code2,
+  Cpu,
   Layers,
   Megaphone,
   Search,
@@ -20,6 +21,7 @@ export function ServiceIconBadge({
 }) {
   const Icon = {
     code: Code2,
+    software: Cpu,
     commerce: ShoppingBag,
     shopify: Store,
     wordpress: Layers,
@@ -54,6 +56,15 @@ const SERVICE_TOOLKIT: Record<
       "Fast mobile & desktop pages",
       "Clean HTML & technical SEO tags",
       "Full Git repository ownership",
+    ],
+  },
+  software: {
+    title: "Full-Stack Software Architecture",
+    tools: ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "REST APIs"],
+    deliverables: [
+      "Role-based portals & admin dashboards",
+      "Clean database schema & API integrations",
+      "Full source code & documentation handover",
     ],
   },
   commerce: {

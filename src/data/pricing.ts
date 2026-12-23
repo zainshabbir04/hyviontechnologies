@@ -141,6 +141,17 @@ export const SERVICE_PRICING: ServicePricingItem[] = [
     },
   },
   {
+    id: "custom-software-development",
+    serviceSlug: "custom-software-development",
+    name: "Custom Software & Web App Development",
+    detail: "Bespoke business dashboards, SaaS MVPs, client portals, CRM/inventory tools & APIs",
+    price: {
+      pkr: "PKR 200,000 – 800,000+",
+      usd: "$715 – $2,850+",
+      cadence: "one-time",
+    },
+  },
+  {
     id: "ecommerce-development",
     serviceSlug: "ecommerce-development",
     name: "E-commerce Development (Custom / WooCommerce)",
@@ -253,7 +264,8 @@ export const ADDON_PRICING: AddonPricingItem[] = [
 export const CONTACT_BUDGET_OPTIONS = [
   "PKR 25,000 – 60,000 ($90 – $215) — Starter",
   "PKR 60,000 – 180,000 ($215 – $640) — Business",
-  "PKR 180,000 – 500,000+ ($640 – $1,800+) — Premium / Custom App",
+  "PKR 180,000 – 500,000+ ($640 – $1,800+) — Premium / Custom Website",
+  "PKR 200,000 – 800,000+ ($715 – $2,850+) — Custom Software / Web App",
   "PKR 80,000 – 400,000 ($285 – $1,430) — E-commerce / Shopify",
   "PKR 15,000 – 120,000 /mo ($55 – $430 /mo) — SEO / Marketing / Maintenance",
   "Not sure yet — Need a tailored quote",

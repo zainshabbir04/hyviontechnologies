@@ -31,7 +31,14 @@ export interface ServiceItem {
   technologies: string[];
   faqs: ServiceFAQ[];
   relatedSlugs: string[];
-  visualVariant: "code" | "commerce" | "shopify" | "wordpress" | "seo" | "marketing";
+  visualVariant:
+    | "code"
+    | "software"
+    | "commerce"
+    | "shopify"
+    | "wordpress"
+    | "seo"
+    | "marketing";
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -132,7 +139,7 @@ export const SERVICES: ServiceItem[] = [
           "Every custom website is engineered mobile-first with semantic landmarks, keyboard navigation support, readable contrast, and reduced-motion awareness.",
       },
     ],
-    relatedSlugs: ["ecommerce-development", "wordpress-development", "seo"],
+    relatedSlugs: ["custom-software-development", "ecommerce-development", "seo"],
     visualVariant: "code",
   },
   {
@@ -232,8 +239,115 @@ export const SERVICES: ServiceItem[] = [
           "We integrate established, PCI-compliant payment providers (such as Stripe and regional gateways) and build tailored product, order, tax, shipping, and inventory management workflows around your operations.",
       },
     ],
-    relatedSlugs: ["shopify-development", "custom-website-development", "digital-marketing"],
+    relatedSlugs: ["shopify-development", "custom-website-development", "custom-software-development"],
     visualVariant: "commerce",
+  },
+  {
+    slug: "custom-software-development",
+    title: "Custom Software Development",
+    shortTitle: "Custom Software",
+    category: "Software Engineering",
+    tagline: "Tailored web applications, internal tools, and business systems built around your exact workflows.",
+    shortDescription:
+      "Bespoke web applications, CRM & operations dashboards, SaaS MVPs, API integrations, and workflow automation engineered for growing businesses.",
+    heroDescription:
+      "We design and engineer custom software from the ground up—from internal operations dashboards and client portals to SaaS MVPs and API-connected tools.",
+    introduction:
+      "When spreadsheets and generic off-the-shelf tools slow your team down, custom software gives you a single system built around how your business actually operates. Hyvion Technologies architects reliable, type-safe web applications, role-based portals, inventory and billing systems, and third-party API integrations with full source-code ownership.",
+    highlights: [
+      "Custom web apps & SaaS MVPs",
+      "Internal dashboards, CRM & inventory tools",
+      "REST API & third-party integrations",
+      "Role-based access & workflow automation",
+    ],
+    features: [
+      {
+        title: "Bespoke Business Portals & Dashboards",
+        description:
+          "Role-based admin panels, client portals, order/billing trackers, and reporting views designed specifically around your team's daily workflow.",
+      },
+      {
+        title: "SaaS MVP & Product Engineering",
+        description:
+          "Structured full-stack architecture with authentication, multi-tenant data models, subscription billing hooks, and clean deployment pipelines.",
+      },
+      {
+        title: "API Development & System Integrations",
+        description:
+          "Connect your storefront, accounting software, payment gateways, WhatsApp/email notifications, and external webhooks into one reliable flow.",
+      },
+      {
+        title: "Scalable Database & Security Design",
+        description:
+          "Normalized PostgreSQL/SQL schemas, input validation, audit-friendly logs, and maintainable TypeScript codebases built for long-term updates.",
+      },
+    ],
+    benefits: [
+      {
+        title: "Built Around Your Real Process",
+        description:
+          "No forcing your operations into rigid subscription tools or paying per-seat fees for features your team never uses.",
+      },
+      {
+        title: "Full Ownership & Zero Vendor Lock-In",
+        description:
+          "Upon final payment, you receive the complete Git repository, database schema, and documentation so your system remains 100% yours.",
+      },
+      {
+        title: "Milestone-Based Visibility",
+        description:
+          "Work is delivered in structured staging milestones so your team can test real screens and workflows before final launch.",
+      },
+    ],
+    process: [
+      {
+        step: "01",
+        title: "Workflow Discovery & Technical Spec",
+        detail: "Map user roles, data models, edge cases, integrations, and milestone scope before writing code.",
+      },
+      {
+        step: "02",
+        title: "System Architecture & UI Prototypes",
+        detail: "Design clean dashboard screens, database schemas, and API contracts for clear sign-off.",
+      },
+      {
+        step: "03",
+        title: "Iterative Full-Stack Development",
+        detail: "Build frontend interfaces, backend APIs, authentication, and integrations with weekly staging demos.",
+      },
+      {
+        step: "04",
+        title: "QA Testing, Deployment & Handover",
+        detail: "Verify edge cases, security, and performance, deploy to production, and train your team.",
+      },
+    ],
+    technologies: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "REST & Webhook APIs",
+    ],
+    faqs: [
+      {
+        question: "What types of custom software does Hyvion Technologies build?",
+        answer:
+          "We focus on modern web-based software: internal business dashboards, inventory and order management systems, client/customer portals, booking platforms, custom CRM/ERP modules, SaaS MVPs, and API integrations.",
+      },
+      {
+        question: "Do we own the source code after the project is finished?",
+        answer:
+          "Yes. Once final payment is completed, full ownership of the custom source code, repository, and documentation transfers directly to your business with no recurring license fees.",
+      },
+      {
+        question: "How is a custom software project priced and delivered?",
+        answer:
+          "Because every software scope is unique, we start with a written functional specification and milestone roadmap, followed by staging builds you can review at each stage before launch.",
+      },
+    ],
+    relatedSlugs: ["custom-website-development", "ecommerce-development", "seo"],
+    visualVariant: "software",
   },
   {
     slug: "shopify-development",
