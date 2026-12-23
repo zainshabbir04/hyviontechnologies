@@ -4,11 +4,9 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 export const HERO_BANNER_BACKGROUNDS = [
-  { src: "/hero/banner-02.webp", position: "object-center" },
-  { src: "/hero/banner-05.webp", position: "object-[60%_center] sm:object-center" },
-  { src: "/hero/banner-06.webp", position: "object-center" },
-  { src: "/hero/banner-07.webp", position: "object-center" },
-  { src: "/hero/banner-08.webp", position: "object-center" },
+  { src: "/hero/hero-01.webp", position: "object-[72%_center] sm:object-center" },
+  { src: "/hero/hero-02.webp", position: "object-[58%_center] sm:object-center" },
+  { src: "/hero/hero-03.webp", position: "object-center" },
 ] as const;
 
 interface HeroBackdrop3DProps {
