@@ -18,13 +18,6 @@ import {
   Play,
 } from "lucide-react";
 import { HeroBackdrop3D } from "./HeroBackdrop3D";
-import {
-  BlueprintToLiveScene,
-  ClearPricingScene,
-  ClimbSearchScene,
-  LiveStoreScene,
-  RealWorkScene,
-} from "./HeroBannerScenes";
 import { SITE_CONFIG } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -141,33 +134,9 @@ const HERO_SLIDES: readonly HeroBannerSlide[] = [
   },
 ];
 
-function renderScene(
-  id: HeroBannerSlide["id"],
-  isActive: boolean,
-  reducedMotion: boolean
-) {
-  switch (id) {
-    case "brand":
-      return (
-        <BlueprintToLiveScene isActive={isActive} reducedMotion={reducedMotion} />
-      );
-    case "stores":
-      return <LiveStoreScene isActive={isActive} reducedMotion={reducedMotion} />;
-    case "seo":
-      return <ClimbSearchScene isActive={isActive} reducedMotion={reducedMotion} />;
-    case "work":
-      return <RealWorkScene isActive={isActive} reducedMotion={reducedMotion} />;
-    case "pricing":
-      return (
-        <ClearPricingScene isActive={isActive} reducedMotion={reducedMotion} />
-      );
-  }
-}
-
 export function HeroBannerSlider() {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState<1 | -1>(1);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -200,7 +169,6 @@ export function HeroBannerSlider() {
   useEffect(() => {
     if (!autoPlayActive) return;
     const timer = setInterval(() => {
-      setDirection(1);
       setActiveIndex((prev) => (prev + 1) % slideCount);
       setLoopTick((t) => t + 1);
     }, SLIDE_INTERVAL_MS);
@@ -210,24 +178,18 @@ export function HeroBannerSlider() {
   const goToSlide = useCallback(
     (nextIdx: number) => {
       if (nextIdx === activeIndex) return;
-      const forward =
-        (nextIdx > activeIndex && !(activeIndex === 0 && nextIdx === slideCount - 1)) ||
-        (activeIndex === slideCount - 1 && nextIdx === 0);
-      setDirection(forward ? 1 : -1);
       setActiveIndex(nextIdx);
       setLoopTick((t) => t + 1);
     },
-    [activeIndex, slideCount]
+    [activeIndex]
   );
 
   const goPrev = useCallback(() => {
-    setDirection(-1);
     setActiveIndex((prev) => (prev - 1 + slideCount) % slideCount);
     setLoopTick((t) => t + 1);
   }, [slideCount]);
 
   const goNext = useCallback(() => {
-    setDirection(1);
     setActiveIndex((prev) => (prev + 1) % slideCount);
     setLoopTick((t) => t + 1);
   }, [slideCount]);
@@ -280,21 +242,21 @@ export function HeroBannerSlider() {
         backgroundImage: `${activeSlide.accentGlow}, linear-gradient(180deg, #06162D 0%, #081C38 100%)`,
       }}
     >
-      <HeroBackdrop3D activeSlideIndex={activeIndex} />
+      <HeroBackdrop3D activeSlideIndex={loopTick} />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Fixed-height stage per breakpoint to prevent layout shift */}
-        <div className="min-h-[675px] sm:min-h-[680px] lg:min-h-[430px] flex items-center">
+        {/* Fixed-height stage per breakpoint — full-bleed banner artwork unobstructed on the right */}
+        <div className="min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] flex items-center">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={`${activeSlide.id}-${loopTick}`}
               role="tabpanel"
               id={`hero-panel-${activeSlide.id}`}
               aria-labelledby={`hero-tab-${activeSlide.id}`}
-              className="w-full grid items-center gap-7 lg:grid-cols-12 lg:gap-10 xl:gap-12"
+              className="w-full max-w-2xl"
             >
-              {/* Left Copy Column — fixed min-height on mobile so slide changes never shift vertical height */}
-              <div className="lg:col-span-6 min-w-0 min-h-[364px] sm:min-h-[300px] lg:min-h-0 flex flex-col justify-center space-y-5">
+              {/* Hero Copy Column */}
+              <div className="min-w-0 flex flex-col justify-center space-y-5">
                 <motion.p
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -306,12 +268,16 @@ export function HeroBannerSlider() {
                 </motion.p>
 
                 <motion.div
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  initial={
+                    prefersReducedMotion || (activeIndex === 0 && loopTick === 0)
+                      ? false
+                      : { opacity: 0, y: 12 }
+                  }
                   animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
                   transition={{
-                    duration: 0.7,
-                    delay: prefersReducedMotion ? 0 : 0.07,
+                    duration: 0.4,
+                    delay: prefersReducedMotion ? 0 : 0.04,
                     ease: TRANSITION_EASE,
                   }}
                 >
@@ -372,29 +338,6 @@ export function HeroBannerSlider() {
                   )}
                 </motion.div>
               </div>
-
-              {/* Right Scene Column — moves slightly slower for parallax depth */}
-              <motion.div
-                initial={
-                  prefersReducedMotion
-                    ? false
-                    : { opacity: 0, x: direction * 26, scale: 0.98 }
-                }
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={
-                  prefersReducedMotion
-                    ? undefined
-                    : { opacity: 0, x: direction * -20, scale: 0.98 }
-                }
-                transition={{
-                  duration: 0.78,
-                  delay: prefersReducedMotion ? 0 : 0.08,
-                  ease: TRANSITION_EASE,
-                }}
-                className="lg:col-span-6 min-w-0"
-              >
-                {renderScene(activeSlide.id, !isTabHidden, prefersReducedMotion)}
-              </motion.div>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -453,11 +396,11 @@ export function HeroBannerSlider() {
             })}
           </div>
 
-          {/* Mobile: Compact dots */}
+          {/* Mobile: Compact dots with >= 44px touch targets */}
           <div
             role="tablist"
             aria-label="Choose hero banner slide"
-            className="flex sm:hidden items-center gap-2"
+            className="flex sm:hidden items-center gap-0.5"
           >
             {HERO_SLIDES.map((slide, idx) => {
               const isActive = idx === activeIndex;
@@ -469,13 +412,18 @@ export function HeroBannerSlider() {
                   aria-selected={isActive}
                   aria-label={`Go to slide ${idx + 1}: ${slide.navLabel}`}
                   onClick={() => goToSlide(idx)}
-                  className={cn(
-                    "h-2.5 rounded-full transition-all duration-300",
-                    isActive
-                      ? "w-7 bg-[#00D9FF]"
-                      : "w-2.5 bg-[#8EDBFF]/35 hover:bg-[#8EDBFF]/65"
-                  )}
-                />
+                  className="inline-flex min-h-[44px] min-w-[28px] items-center justify-center px-1"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "block h-2.5 rounded-full transition-all duration-300",
+                      isActive
+                        ? "w-7 bg-[#00D9FF]"
+                        : "w-2.5 bg-[#8EDBFF]/40 hover:bg-[#8EDBFF]/70"
+                    )}
+                  />
+                </button>
               );
             })}
           </div>
@@ -496,7 +444,7 @@ export function HeroBannerSlider() {
                   : "Pause banner autoplay"
               }
               aria-pressed={isPaused}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#8EDBFF]/25 bg-[#0B2242]/80 text-[#8EDBFF] transition-colors hover:border-[#00D9FF] hover:text-white"
+              className="inline-flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#8EDBFF]/25 bg-[#0B2242]/80 text-[#8EDBFF] transition-colors hover:border-[#00D9FF] hover:text-white"
             >
               {isPaused ? (
                 <Play className="h-3.5 w-3.5" />
@@ -509,7 +457,7 @@ export function HeroBannerSlider() {
               type="button"
               onClick={goPrev}
               aria-label="Previous hero banner"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#8EDBFF]/25 bg-[#0B2242]/80 text-white transition-colors hover:border-[#00D9FF] hover:bg-[#0F6FE0]"
+              className="inline-flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#8EDBFF]/25 bg-[#0B2242]/80 text-white transition-colors hover:border-[#00D9FF] hover:bg-[#0F6FE0]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -518,7 +466,7 @@ export function HeroBannerSlider() {
               type="button"
               onClick={goNext}
               aria-label="Next hero banner"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#8EDBFF]/25 bg-[#0B2242]/80 text-white transition-colors hover:border-[#00D9FF] hover:bg-[#0F6FE0]"
+              className="inline-flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#8EDBFF]/25 bg-[#0B2242]/80 text-white transition-colors hover:border-[#00D9FF] hover:bg-[#0F6FE0]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

@@ -368,17 +368,17 @@ export function Navbar() {
                 <Link
                   href="/contact#project-inquiry"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F6FE0] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#00D9FF] hover:text-[#06162D] transition-colors"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#0F6FE0] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#00D9FF] hover:text-[#06162D] transition-colors"
                 >
-                  Get a Quote
+                  Start Your Project
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/pricing"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#8EDBFF]/30 px-6 py-3 text-sm font-semibold text-white hover:border-[#00D9FF] transition-colors"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#8EDBFF]/30 px-6 py-3 text-sm font-semibold text-white hover:border-[#00D9FF] transition-colors"
                 >
-                  Start Your Project — View Pricing
+                  Compare Packages
                 </Link>
               </div>
             </nav>

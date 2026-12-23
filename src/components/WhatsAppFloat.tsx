@@ -1,10 +1,41 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SITE_CONFIG } from "@/data/site";
+import { cn } from "@/lib/utils";
 
 export function WhatsAppFloat() {
   const pathname = usePathname();
+  const [hiddenBySection, setHiddenBySection] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    const targets: Element[] = [];
+    const cta = document.getElementById("bottom-cta");
+    const footer = document.querySelector("footer");
+    if (cta) targets.push(cta);
+    if (footer) targets.push(footer);
+    if (targets.length === 0) return;
+
+    const visibleMap = new Map<Element, boolean>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleMap.set(entry.target, entry.isIntersecting);
+        }
+        const anyVisible = Array.from(visibleMap.values()).some(Boolean);
+        setHiddenBySection(anyVisible);
+      },
+      { threshold: 0.05 }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   // Hide on /contact where WhatsApp is already shown inline in Direct Channels
   if (pathname === "/contact") return null;
@@ -15,7 +46,14 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Hyvion Technologies on WhatsApp"
-      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#0E7A3E] p-3 sm:px-4 sm:py-3 text-sm font-semibold text-white shadow-[0_12px_32px_-8px_rgba(6,22,45,0.55)] ring-1 ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A6432] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06162D]"
+      aria-hidden={hiddenBySection}
+      tabIndex={hiddenBySection ? -1 : 0}
+      className={cn(
+        "fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full bg-[#0E7A3E] p-3 sm:px-4 sm:py-3 text-sm font-semibold text-white shadow-[0_12px_32px_-8px_rgba(6,22,45,0.55)] ring-1 ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A6432] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06162D]",
+        hiddenBySection
+          ? "pointer-events-none translate-y-3 opacity-0"
+          : "translate-y-0 opacity-100"
+      )}
     >
       <svg
         viewBox="0 0 24 24"

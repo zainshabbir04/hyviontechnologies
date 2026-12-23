@@ -1,82 +1,91 @@
 "use client";
 
-const SLIDE_ACCENTS = [
-  // 1. Brand — Blueprint to Live
-  {
-    topGlow: "rgba(22, 139, 255, 0.16)",
-    sideGlow: "rgba(0, 217, 255, 0.09)",
-    gridTint: "rgba(142, 219, 255, 0.08)",
-  },
-  // 2. Stores — The Live Store
-  {
-    topGlow: "rgba(0, 217, 255, 0.14)",
-    sideGlow: "rgba(20, 184, 166, 0.09)",
-    gridTint: "rgba(142, 219, 255, 0.08)",
-  },
-  // 3. SEO — Climb the Search
-  {
-    topGlow: "rgba(56, 189, 248, 0.15)",
-    sideGlow: "rgba(22, 139, 255, 0.08)",
-    gridTint: "rgba(142, 219, 255, 0.08)",
-  },
-  // 4. Work — Real Work
-  {
-    topGlow: "rgba(15, 111, 224, 0.16)",
-    sideGlow: "rgba(142, 219, 255, 0.08)",
-    gridTint: "rgba(142, 219, 255, 0.07)",
-  },
-  // 5. Pricing — Clear Pricing
-  {
-    topGlow: "rgba(22, 139, 255, 0.15)",
-    sideGlow: "rgba(99, 102, 241, 0.08)",
-    gridTint: "rgba(142, 219, 255, 0.08)",
-  },
+import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+
+export const HERO_BANNER_BACKGROUNDS = [
+  { src: "/hero/banner-01.webp", position: "object-[65%_center] sm:object-center" },
+  { src: "/hero/banner-02.webp", position: "object-center" },
+  { src: "/hero/banner-03.webp", position: "object-center" },
+  { src: "/hero/banner-04.webp", position: "object-[60%_center] sm:object-center" },
+  { src: "/hero/banner-05.webp", position: "object-[60%_center] sm:object-center" },
+  { src: "/hero/banner-06.webp", position: "object-center" },
+  { src: "/hero/banner-07.webp", position: "object-center" },
+  { src: "/hero/banner-08.webp", position: "object-center" },
 ] as const;
 
 interface HeroBackdrop3DProps {
+  /** Cycles through all 8 enhanced background banner images seamlessly */
   activeSlideIndex?: number;
 }
 
 /**
- * Clean architectural backdrop for the hero section.
- * Uses subtle radial lighting and a masked architectural line grid —
- * no rotating 3D blobs, orbital rings, or heavy canvas loops.
+ * Full-bleed enhanced hero background cycling through all 8 Hyvion banner images.
+ * Uses responsive focal framing + an asymmetric dark-navy readability scrim so
+ * the artwork stays vivid and clearly visible on all screen sizes while keeping
+ * left-column hero text WCAG AA+ crisp.
  */
 export function HeroBackdrop3D({ activeSlideIndex = 0 }: HeroBackdrop3DProps) {
-  const accent = SLIDE_ACCENTS[activeSlideIndex % SLIDE_ACCENTS.length];
+  const prefersReducedMotion = useReducedMotion();
+  const safeIndex =
+    ((activeSlideIndex % HERO_BANNER_BACKGROUNDS.length) +
+      HERO_BANNER_BACKGROUNDS.length) %
+    HERO_BANNER_BACKGROUNDS.length;
+  const active = HERO_BANNER_BACKGROUNDS[safeIndex];
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#06162D]"
     >
-      {/* Subtle architectural line grid, softly faded toward edges */}
+      <AnimatePresence mode="sync" initial={false}>
+        <motion.div
+          key={active.src}
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+          transition={{
+            opacity: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+            scale: { duration: 6, ease: "easeOut" },
+          }}
+          className="absolute inset-0"
+        >
+          <Image
+            src={active.src}
+            alt=""
+            fill
+            priority={safeIndex === 0}
+            loading={safeIndex === 0 ? "eager" : "lazy"}
+            sizes="100vw"
+            className={`object-cover ${active.position} opacity-85 brightness-105 contrast-105`}
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Desktop asymmetric scrim: crisp dark backdrop behind left text, vivid open artwork on the right */}
       <div
-        className="absolute inset-0 transition-opacity duration-700"
+        className="hidden lg:block absolute inset-0"
         style={{
-          backgroundImage: `linear-gradient(to right, ${accent.gridTint} 1px, transparent 1px), linear-gradient(to bottom, ${accent.gridTint} 1px, transparent 1px)`,
-          backgroundSize: "64px 64px",
-          maskImage:
-            "radial-gradient(ellipse 80% 70% at 65% 40%, #000 20%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 80% 70% at 65% 40%, #000 20%, transparent 100%)",
+          background:
+            "linear-gradient(95deg, rgba(6,22,45,0.82) 0%, rgba(6,22,45,0.62) 42%, rgba(6,22,45,0.22) 76%, rgba(6,22,45,0.34) 100%)",
         }}
       />
 
-      {/* Restrained directional spotlight behind the scene column */}
+      {/* Mobile / Tablet balanced scrim: readable headline & controls while keeping banner art visible */}
       <div
-        className="absolute inset-0 transition-all duration-700"
+        className="lg:hidden absolute inset-0"
         style={{
-          background: `radial-gradient(760px 460px at 74% 38%, ${accent.topGlow}, transparent 70%), radial-gradient(560px 380px at 18% 82%, ${accent.sideGlow}, transparent 72%)`,
+          background:
+            "linear-gradient(180deg, rgba(6,22,45,0.72) 0%, rgba(6,22,45,0.52) 45%, rgba(6,22,45,0.42) 75%, rgba(6,22,45,0.84) 100%)",
         }}
       />
 
-      {/* Subtle top hairline & bottom edge blend into deep navy */}
+      {/* Subtle top navbar & bottom edge blend into deep navy #06162D */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(6,22,45,0.28) 0%, transparent 25%, transparent 78%, rgba(6,22,45,0.88) 100%)",
+            "linear-gradient(180deg, rgba(6,22,45,0.48) 0%, transparent 18%, transparent 82%, rgba(6,22,45,0.88) 100%)",
         }}
       />
     </div>

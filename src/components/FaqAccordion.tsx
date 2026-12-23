@@ -7,11 +7,11 @@ import type { FAQItem } from "@/data/faq";
 import { cn } from "@/lib/utils";
 
 export function FaqAccordion({ faqs }: { faqs: FAQItem[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2 sm:space-y-3">
       {faqs.map((faq, idx) => {
         const isOpen = openIndex === idx;
         const panelId = `faq-panel-${idx}`;
@@ -32,7 +32,7 @@ export function FaqAccordion({ faqs }: { faqs: FAQItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-3 p-4 sm:p-6 text-left font-display text-sm sm:text-lg font-semibold text-[#06162D]"
+                className="flex min-h-[44px] w-full items-center justify-between gap-3 px-4 py-3 sm:p-6 text-left font-display text-sm sm:text-lg font-semibold text-[#06162D]"
               >
                 <span className="flex items-center gap-3">
                   <HelpCircle className="h-5 w-5 shrink-0 text-[#0B5CC2]" />
@@ -61,7 +61,7 @@ export function FaqAccordion({ faqs }: { faqs: FAQItem[] }) {
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="px-5 sm:px-6 pb-6 pl-13 sm:pl-14 text-sm sm:text-base leading-relaxed text-[#06162D]/78">
+                  <div className="px-4 sm:px-6 pb-4 sm:pb-6 pl-11 sm:pl-14 text-sm sm:text-base leading-relaxed text-[#06162D]/78">
                     {faq.answer}
                   </div>
                 </motion.div>

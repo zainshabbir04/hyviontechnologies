@@ -18,11 +18,10 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { CTASection } from "@/components/CTASection";
 import { SERVICES } from "@/data/services";
 import { GENERAL_FAQS } from "@/data/faq";
+import { CLIENT_TESTIMONIALS } from "@/data/testimonials";
 import {
   PROOF_STRIP_ITEMS,
-  SHOW_TESTIMONIALS,
   SITE_CONFIG,
-  VERIFIED_TESTIMONIALS,
   WHY_CHOOSE_ITEMS,
 } from "@/data/site";
 
@@ -98,16 +97,16 @@ export default function HomePage() {
               </h1>
               <div className="flex flex-wrap gap-3.5 pt-2">
                 <Link
-                  href="/pricing"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#0F6FE0] px-6 py-3 text-sm font-semibold text-white"
+                  href="/contact#project-inquiry"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0F6FE0] px-6 py-3 text-sm font-semibold text-white"
                 >
                   Start Your Project
                 </Link>
                 <Link
-                  href="/contact#project-inquiry"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#8EDBFF]/35 px-6 py-3 text-sm font-semibold text-white"
+                  href="/pricing"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#8EDBFF]/35 px-6 py-3 text-sm font-semibold text-white"
                 >
-                  Get a Quote
+                  Compare Packages
                 </Link>
               </div>
             </div>
@@ -137,7 +136,7 @@ export default function HomePage() {
                 <p className="font-display text-sm sm:text-base font-semibold text-white">
                   {item.value}
                 </p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#8EDBFF]/75">
+                <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-[#8EDBFF]/80">
                   {item.label}
                 </p>
               </StaggerItem>
@@ -150,22 +149,22 @@ export default function HomePage() {
       <TechStackStrip />
 
       {/* ABOUT / CORE DISCIPLINES */}
-      <section className="bg-white py-12 sm:py-24 border-b border-[#06162D]/10">
+      <section className="bg-white py-7 sm:py-20 border-b border-[#06162D]/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:gap-14 lg:grid-cols-12 items-start">
-            <Reveal className="lg:col-span-6 space-y-6">
+          <div className="grid gap-5 lg:gap-12 lg:grid-cols-12 items-start">
+            <Reveal className="lg:col-span-6 space-y-3.5 sm:space-y-5">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                 About Hyvion
               </p>
-              <h2 className="text-3xl font-semibold text-[#06162D] sm:text-4xl leading-[1.16]">
-                Your Technology Partner for Digital Growth
+              <h2 className="text-2xl sm:text-4xl font-semibold text-[#06162D] leading-[1.16]">
+                One Lahore Team for Design, Code and SEO
               </h2>
-              <p className="text-base leading-relaxed text-[#06162D]/80">
+              <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/80">
                 When design, engineering, and search optimization are handled together by one coordinated team, your website stays faster, cleaner to manage, and aligned with how customers evaluate your business.
               </p>
 
               {/* Founder Attribution */}
-              <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-[#06162D]/10">
+              <div className="pt-3 flex flex-wrap items-center justify-between gap-3 sm:gap-6 border-t border-[#06162D]/10">
                 <div className="flex items-center gap-3.5">
                   <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#06162D]/15">
                     <Image
@@ -181,14 +180,14 @@ export default function HomePage() {
                     <p className="text-sm font-semibold text-[#06162D]">
                       {SITE_CONFIG.founder.name}
                     </p>
-                    <p className="text-xs text-[#06162D]/68">
+                    <p className="text-xs text-[#06162D]/70">
                       {SITE_CONFIG.founder.role}, {SITE_CONFIG.name}
                     </p>
                   </div>
                 </div>
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
+                  className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
                 >
                   About our agency
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -219,16 +218,16 @@ export default function HomePage() {
               ].map((row) => (
                 <StaggerItem
                   key={row.num}
-                  className="py-3.5 sm:py-6 flex items-start gap-4 sm:gap-5 transition-transform duration-200 hover:translate-x-1"
+                  className="py-2.5 sm:py-6 flex items-start gap-3 sm:gap-5 transition-transform duration-200 hover:translate-x-1"
                 >
-                  <span className="font-mono text-xs font-semibold text-[#0B5CC2] pt-1">
+                  <span className="font-mono text-xs font-semibold text-[#0B5CC2] pt-0.5 sm:pt-1">
                     {row.num}
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold text-[#06162D]">
+                    <h3 className="text-base sm:text-lg font-semibold text-[#06162D]">
                       {row.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#06162D]/75">
+                    <p className="hidden sm:block mt-1.5 text-sm leading-relaxed text-[#06162D]/75">
                       {row.detail}
                     </p>
                   </div>
@@ -240,29 +239,29 @@ export default function HomePage() {
       </section>
 
       {/* SERVICES SECTION */}
-      <section className="bg-[#F3FBFF] py-12 sm:py-24">
+      <section className="bg-[#F3FBFF] py-7 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-5 sm:mb-12">
             <div className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                 Services
               </p>
               <TextReveal>
-                <h2 className="mt-3 text-3xl font-semibold text-[#06162D] sm:text-4xl leading-[1.15]">
-                  Digital Solutions That Move Businesses Forward
+                <h2 className="mt-2 text-2xl sm:text-4xl font-semibold text-[#06162D] leading-[1.15]">
+                  Websites, Online Stores and SEO Services
                 </h2>
               </TextReveal>
             </div>
             <div className="flex flex-wrap items-center gap-5">
               <Link
                 href="/pricing"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
               >
                 Compare pricing
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#06162D] hover:text-[#0B5CC2] transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#06162D] hover:text-[#0B5CC2] transition-colors"
               >
                 View all services
                 <ArrowRight className="h-4 w-4" />
@@ -270,24 +269,24 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-3.5 sm:space-y-6">
             {/* Row 1: Featured 2-Column Split */}
-            <div className="grid gap-6 lg:grid-cols-12">
+            <div className="grid gap-3.5 sm:gap-6 lg:grid-cols-12">
               <Reveal className="lg:col-span-7">
-                <div className="h-full rounded-2xl bg-[#06162D] p-5 sm:p-8 text-white flex flex-col justify-between gap-5 sm:gap-6 border border-[#8EDBFF]/15 transition-all duration-300 hover:-translate-y-1 hover:border-[#00D9FF]/40">
-                  <div className="grid gap-6 sm:grid-cols-12 items-start">
-                    <div className="sm:col-span-7 space-y-4">
+                <div className="h-full rounded-2xl bg-[#06162D] p-4 sm:p-8 text-white flex flex-col justify-between gap-3 sm:gap-6 border border-[#8EDBFF]/15 transition-all duration-300 hover:-translate-y-1 hover:border-[#00D9FF]/40">
+                  <div className="grid gap-4 sm:grid-cols-12 items-start">
+                    <div className="sm:col-span-7 space-y-2.5 sm:space-y-4">
                       <ServiceIconBadge
                         variant={webDev.visualVariant}
                         className="bg-[#0B2242] border-[#8EDBFF]/25 text-[#00D9FF]"
                       />
-                      <h3 className="text-2xl font-semibold text-white">
+                      <h3 className="text-lg sm:text-2xl font-semibold text-white">
                         {webDev.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-[#8EDBFF]/85">
+                      <p className="text-sm leading-relaxed text-[#8EDBFF]/85 line-clamp-2 sm:line-clamp-none">
                         {webDev.shortDescription}
                       </p>
-                      <ul className="space-y-1.5 text-xs text-[#8EDBFF]">
+                      <ul className="hidden sm:block space-y-1.5 text-xs text-[#8EDBFF]">
                         {webDev.highlights.map((h) => (
                           <li key={h} className="flex items-center gap-2">
                             <Check className="h-3.5 w-3.5 text-[#00D9FF]" />
@@ -300,13 +299,13 @@ export default function HomePage() {
                       <ServiceIllustration variant="code" />
                     </div>
                   </div>
-                  <div className="pt-4 border-t border-[#8EDBFF]/15 flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-2 border-t border-[#8EDBFF]/15 flex flex-wrap items-center justify-between gap-3">
                     <span className="font-mono text-xs text-[#8EDBFF]/75">
                       {webDev.category}
                     </span>
                     <Link
                       href={`/services/${webDev.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8EDBFF] hover:text-white transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#8EDBFF] hover:text-white transition-colors"
                     >
                       Explore Service
                       <ArrowRight className="h-4 w-4" />
@@ -315,22 +314,22 @@ export default function HomePage() {
                 </div>
               </Reveal>
 
-              <Reveal delay={0.08} className="lg:col-span-5">
-                <div className="h-full rounded-2xl bg-white p-5 sm:p-8 border border-[#06162D]/10 glow-border-hover flex flex-col justify-between gap-5 sm:gap-6">
-                  <div className="space-y-4">
+              <Reveal delay={0.05} className="lg:col-span-5">
+                <div className="h-full rounded-2xl bg-white p-4 sm:p-8 border border-[#06162D]/10 glow-border-hover flex flex-col justify-between gap-3 sm:gap-6">
+                  <div className="space-y-2.5 sm:space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <ServiceIconBadge variant={ecommerce.visualVariant} />
                       <span className="font-mono text-xs text-[#06162D]/65">
                         {ecommerce.category}
                       </span>
                     </div>
-                    <h3 className="text-2xl font-semibold text-[#06162D]">
+                    <h3 className="text-lg sm:text-2xl font-semibold text-[#06162D]">
                       {ecommerce.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#06162D]/78">
+                    <p className="text-sm leading-relaxed text-[#06162D]/78 line-clamp-2 sm:line-clamp-none">
                       {ecommerce.shortDescription}
                     </p>
-                    <ul className="grid grid-cols-1 gap-1.5 pt-1 text-xs text-[#06162D]/82">
+                    <ul className="hidden sm:grid grid-cols-1 gap-1.5 pt-1 text-xs text-[#06162D]/82">
                       {ecommerce.highlights.map((h) => (
                         <li key={h} className="flex items-center gap-2">
                           <Check className="h-3.5 w-3.5 text-[#0B5CC2]" />
@@ -339,10 +338,10 @@ export default function HomePage() {
                       ))}
                     </ul>
                   </div>
-                  <div className="pt-4 border-t border-[#06162D]/10">
+                  <div className="pt-2 border-t border-[#06162D]/10">
                     <Link
                       href={`/services/${ecommerce.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
                     >
                       Explore Service
                       <ArrowRight className="h-4 w-4" />
@@ -352,37 +351,37 @@ export default function HomePage() {
               </Reveal>
             </div>
 
-            {/* Row 2: Ruled Editorial Directory */}
+            {/* Row 2: Ruled Editorial Directory — compact on mobile, full copy kept in HTML for SEO */}
             <StaggerContainer className="rounded-2xl bg-white border border-[#06162D]/10 divide-y divide-[#06162D]/10">
               {otherServices.map((service) => (
                 <StaggerItem
                   key={service.slug}
-                  className="group grid gap-3 sm:gap-5 p-4 sm:p-7 lg:grid-cols-12 lg:items-center transition-colors hover:bg-[#F3FBFF]/75"
+                  className="group flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 sm:grid sm:gap-5 sm:p-6 lg:grid-cols-12 lg:items-center transition-colors hover:bg-[#F3FBFF]/75"
                 >
-                  <div className="lg:col-span-4 flex items-center gap-4">
+                  <div className="lg:col-span-4 flex items-center gap-3 min-w-0">
                     <ServiceIconBadge
                       variant={service.visualVariant}
                       className="shrink-0 transition-transform duration-200 group-hover:scale-105"
                     />
-                    <div>
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#0B5CC2]">
+                    <div className="min-w-0">
+                      <p className="hidden sm:block font-mono text-xs uppercase tracking-wider text-[#0B5CC2]">
                         {service.category}
                       </p>
-                      <h3 className="text-lg font-semibold text-[#06162D] group-hover:text-[#0B5CC2] transition-colors">
+                      <h3 className="text-sm sm:text-lg font-semibold text-[#06162D] group-hover:text-[#0B5CC2] transition-colors truncate sm:whitespace-normal">
                         {service.title}
                       </h3>
                     </div>
                   </div>
-                  <p className="lg:col-span-5 text-sm leading-relaxed text-[#06162D]/78 line-clamp-2 sm:line-clamp-none">
+                  <p className="hidden sm:block lg:col-span-5 text-sm leading-relaxed text-[#06162D]/78">
                     {service.shortDescription}
                   </p>
-                  <div className="lg:col-span-3 flex lg:justify-end">
+                  <div className="lg:col-span-3 flex lg:justify-end shrink-0">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
                     >
                       Explore Service
-                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
                   </div>
                 </StaggerItem>
@@ -393,34 +392,34 @@ export default function HomePage() {
       </section>
 
       {/* WHY CHOOSE HYVION */}
-      <section className="bg-white py-12 sm:py-24 border-t border-[#06162D]/10">
+      <section className="bg-white py-7 sm:py-20 border-t border-[#06162D]/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 sm:gap-12 lg:grid-cols-12">
+          <div className="grid gap-5 sm:gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <Reveal className="lg:sticky lg:top-28 space-y-4">
+              <Reveal className="lg:sticky lg:top-28 space-y-2.5 sm:space-y-4">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
                   How We Work
                 </p>
-                <h2 className="text-3xl font-semibold text-[#06162D] sm:text-4xl leading-[1.15]">
-                  Why Businesses Choose Hyvion
+                <h2 className="text-2xl sm:text-4xl font-semibold text-[#06162D] leading-[1.15]">
+                  What You Get When You Work With Us
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/78">
-                  Straightforward communication, dependable code quality, and designs built around your actual goals.
+                  Straightforward communication, dependable code quality, and builds structured around your actual business goals.
                 </p>
               </Reveal>
             </div>
 
-            <StaggerContainer className="lg:col-span-8 grid gap-x-8 gap-y-5 sm:gap-x-10 sm:gap-y-10 sm:grid-cols-2">
+            <StaggerContainer className="lg:col-span-8 grid grid-cols-2 gap-x-4 gap-y-4 sm:gap-x-10 sm:gap-y-8">
               {WHY_CHOOSE_ITEMS.map((item, idx) => (
                 <StaggerItem key={item.id}>
-                  <div className="border-t border-[#06162D]/15 pt-3.5 sm:pt-5 space-y-1.5 sm:space-y-2.5 transition-colors hover:border-[#0B5CC2]/55">
+                  <div className="border-t border-[#06162D]/15 pt-2.5 sm:pt-5 space-y-1 sm:space-y-2 transition-colors hover:border-[#0B5CC2]/55">
                     <span className="font-mono text-xs font-semibold text-[#0B5CC2]">
                       0{idx + 1} / {item.tag}
                     </span>
-                    <h3 className="text-lg font-semibold text-[#06162D]">
+                    <h3 className="text-sm sm:text-lg font-semibold text-[#06162D] leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#06162D]/78">
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#06162D]/78">
                       {item.description}
                     </p>
                   </div>
@@ -434,17 +433,17 @@ export default function HomePage() {
       {/* OUR PROCESS */}
       <section
         id="process"
-        className="scroll-mt-20 bg-[#06162D] py-12 sm:py-24 text-white"
+        className="scroll-mt-20 bg-[#06162D] py-7 sm:py-20 text-white"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-2xl mb-8 sm:mb-12">
+          <Reveal className="max-w-2xl mb-5 sm:mb-10">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
               Our Process
             </p>
-            <h2 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">
-              From Vision to Reality
+            <h2 className="mt-2 text-2xl sm:text-4xl font-semibold text-white">
+              How Your Project Runs, Step by Step
             </h2>
-            <p className="mt-3 text-base text-[#8EDBFF]/85">
+            <p className="mt-2 text-sm sm:text-base text-[#8EDBFF]/85">
               Six clear phases from initial discovery through post-launch support. Select any stage to view its deliverable.
             </p>
           </Reveal>
@@ -467,30 +466,24 @@ export default function HomePage() {
       </section>
 
       {/* PORTFOLIO / CAPABILITIES SECTION */}
-      <section className="bg-white py-12 sm:py-24">
+      <section className="bg-white py-7 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-5 sm:mb-10">
             <Reveal className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
-                Portfolio &amp; Capabilities
+                Selected Work
               </p>
-              <h2 className="mt-3 text-3xl font-semibold text-[#06162D] sm:text-4xl">
-                Client Work &amp; Concept Capabilities
+              <h2 className="mt-2 text-2xl sm:text-4xl font-semibold text-[#06162D]">
+                Websites and Stores We Have Built
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#06162D]/75">
-                Delivered production websites and custom e-commerce stores alongside labeled concept blueprints.
+              <p className="mt-2 text-sm sm:text-base text-[#06162D]/75">
+                Live client websites and custom e-commerce stores listed first, followed by labeled concept builds.
               </p>
             </Reveal>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link
-                href="/portfolio#client-review"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
-              >
-                Leave a project review
-              </Link>
+            <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#06162D] hover:text-[#0B5CC2] transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#06162D] hover:text-[#0B5CC2] transition-colors"
               >
                 Explore all projects
                 <ArrowRight className="h-4 w-4" />
@@ -510,42 +503,63 @@ export default function HomePage() {
               </p>
             }
           >
-            <HomePortfolioShowcase limit={4} />
+            <HomePortfolioShowcase limit={4} mobileInitialLimit={2} />
           </ClientErrorBoundary>
+
+          {/* Less prominent review link below portfolio */}
+          <div className="mt-6 pt-4 border-t border-[#06162D]/10 flex flex-wrap items-center justify-between gap-3 text-sm text-[#06162D]/70">
+            <p>Worked with Hyvion Technologies on a project?</p>
+            <Link
+              href="/portfolio#client-review"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#0B5CC2] hover:text-[#06162D] transition-colors"
+            >
+              Leave a project review
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* VERIFIED TESTIMONIALS — Hidden unless SHOW_TESTIMONIALS is true and real testimonials exist */}
-      {SHOW_TESTIMONIALS && VERIFIED_TESTIMONIALS.length > 0 && (
-        <section className="bg-[#F3FBFF] py-20 sm:py-24 border-t border-[#06162D]/10">
+      {/* CLIENT REVIEWS — Automatically hidden while CLIENT_TESTIMONIALS is empty */}
+      {CLIENT_TESTIMONIALS.length > 0 && (
+        <section className="bg-[#F3FBFF] py-9 sm:py-20 border-t border-[#06162D]/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl mb-12">
+            <Reveal className="max-w-2xl mb-8 sm:mb-10">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
-                Client Feedback
+                Client Reviews
               </p>
-              <h2 className="mt-3 text-3xl font-semibold text-[#06162D] sm:text-4xl">
-                What Our Clients Say
+              <h2 className="mt-2.5 text-3xl font-semibold text-[#06162D] sm:text-4xl">
+                What Clients Say About Working With Us
               </h2>
-            </div>
+            </Reveal>
 
-            <div className="grid gap-8 md:grid-cols-3 border-t border-[#06162D]/15 pt-8">
-              {VERIFIED_TESTIMONIALS.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex flex-col justify-between space-y-6"
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {CLIENT_TESTIMONIALS.map((review) => (
+                <article
+                  key={review.id}
+                  className="flex flex-col justify-between rounded-2xl border border-[#06162D]/12 bg-white p-6 space-y-5"
                 >
-                  <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/80">
-                    &ldquo;{item.quote}&rdquo;
+                  <p className="text-sm sm:text-base leading-relaxed text-[#06162D]/85">
+                    &ldquo;{review.quote}&rdquo;
                   </p>
-                  <div className="border-t border-[#06162D]/10 pt-4">
+                  <div className="border-t border-[#06162D]/10 pt-4 space-y-1.5">
                     <p className="text-sm font-semibold text-[#06162D]">
-                      {item.author}
+                      {review.name}
                     </p>
-                    <p className="text-xs text-[#06162D]/65">
-                      {item.role}, {item.company} — {item.projectType}
+                    <p className="text-xs text-[#06162D]/70">
+                      {review.role}, {review.company}
                     </p>
+                    {review.projectSlug && (
+                      <Link
+                        href={`/portfolio/${review.projectSlug}`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
+                      >
+                        {review.projectTitle || "View project"}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
@@ -553,13 +567,13 @@ export default function HomePage() {
       )}
 
       {/* HOMEPAGE FAQ SECTION */}
-      <section className="bg-[#F3FBFF] py-12 sm:py-24 border-t border-[#06162D]/10">
+      <section className="bg-[#F3FBFF] py-7 sm:py-20 border-t border-[#06162D]/10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="text-center mb-8 sm:mb-12 space-y-2.5 sm:space-y-3">
+          <Reveal className="text-center mb-5 sm:mb-10 space-y-2 sm:space-y-3">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0B5CC2]">
               Common Questions
             </p>
-            <h2 className="text-3xl font-semibold text-[#06162D] sm:text-4xl">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-[#06162D]">
               Frequently Asked Questions
             </h2>
             <p className="text-sm sm:text-base text-[#06162D]/75 max-w-2xl mx-auto">

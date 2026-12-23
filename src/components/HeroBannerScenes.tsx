@@ -37,7 +37,10 @@ export function BlueprintToLiveScene({ isActive, reducedMotion }: HeroSceneProps
   }, [isActive, reducedMotion]);
 
   return (
-    <div className="relative mx-auto w-full max-w-[560px] h-[296px] sm:h-[340px] lg:h-[370px] rounded-2xl border border-[#8EDBFF]/25 bg-[#081C38]/95 shadow-[0_28px_70px_-24px_rgba(0,217,255,0.22)] overflow-hidden p-3 sm:p-5 flex flex-col justify-between">
+    <div
+      aria-hidden="true"
+      className="relative mx-auto w-full max-w-[560px] h-[296px] sm:h-[340px] lg:h-[370px] rounded-2xl border border-[#8EDBFF]/25 bg-[#081C38]/95 shadow-[0_28px_70px_-24px_rgba(0,217,255,0.22)] overflow-hidden p-3 sm:p-5 flex flex-col justify-between"
+    >
       {/* Subtle blueprint measurement grid */}
       <div
         aria-hidden="true"
@@ -529,28 +532,28 @@ const CLIENT_CARDS = [
     slug: "rang-e-rosh-ecommerce",
     title: "Rang e Rosh",
     domain: "rangerosh.com",
-    image: "/portfolio/rang-e-rosh/01_home.jpg",
+    image: "/portfolio/rang-e-rosh-home.webp",
     alt: "Rang e Rosh custom e-commerce storefront screenshot",
   },
   {
     slug: "asghar-engineering-works",
     title: "Asghar Engineering Works",
     domain: "asgharengineeringworks.com",
-    image: "/portfolio/asghar-engineering-works.jpg",
+    image: "/portfolio/asghar-engineering-works-home.webp",
     alt: "Asghar Engineering Works corporate website screenshot",
   },
   {
     slug: "earthlink-broadband",
     title: "Earthlink Broadband",
-    domain: "earthlink-psi.vercel.app",
-    image: "/portfolio/earthlink-broadband.jpg",
+    domain: "Live preview",
+    image: "/portfolio/earthlink-broadband-home.webp",
     alt: "Earthlink Broadband enterprise telecom website screenshot",
   },
   {
     slug: "zcom-networks",
     title: "Z COM Networks",
     domain: "zcomnetworks.com.pk",
-    image: "/portfolio/zcom-networks.jpg",
+    image: "/portfolio/zcom-networks-home.webp",
     alt: "Z COM Networks fiber ISP website screenshot",
   },
 ] as const;
@@ -567,7 +570,10 @@ export function RealWorkScene({ isActive, reducedMotion }: HeroSceneProps) {
   }, [isActive, reducedMotion]);
 
   return (
-    <div className="relative mx-auto w-full max-w-[560px] h-[296px] sm:h-[340px] lg:h-[370px] flex items-center justify-center">
+    <div
+      aria-hidden="true"
+      className="relative mx-auto w-full max-w-[560px] h-[296px] sm:h-[340px] lg:h-[370px] flex items-center justify-center"
+    >
       {CLIENT_CARDS.map((card, idx) => {
         const offset = (idx - frontIndex + CLIENT_CARDS.length) % CLIENT_CARDS.length;
         const isFront = offset === 0;
@@ -660,7 +666,10 @@ export function ClearPricingScene({ isActive, reducedMotion }: HeroSceneProps) {
   }, [isActive, reducedMotion]);
 
   return (
-    <div className="relative mx-auto w-full max-w-[560px] h-[296px] sm:h-[340px] lg:h-[370px] rounded-2xl border border-[#8EDBFF]/25 bg-[#081C38]/95 shadow-[0_28px_70px_-24px_rgba(0,217,255,0.22)] overflow-hidden p-3 sm:p-5 flex flex-col justify-between">
+    <div
+      aria-hidden="true"
+      className="relative mx-auto w-full max-w-[560px] h-[296px] sm:h-[340px] lg:h-[370px] rounded-2xl border border-[#8EDBFF]/25 bg-[#081C38]/95 shadow-[0_28px_70px_-24px_rgba(0,217,255,0.22)] overflow-hidden p-3 sm:p-5 flex flex-col justify-between"
+    >
       <div className="flex items-center justify-between gap-2 border-b border-[#8EDBFF]/15 pb-2">
         <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-[#8EDBFF]/80">
           Transparent Packages (PKR &amp; USD)

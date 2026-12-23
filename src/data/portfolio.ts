@@ -15,6 +15,8 @@ export interface PortfolioProject {
   image?: string;
   gallery?: { src: string; caption: string }[];
   url?: string;
+  /** Optional display label instead of raw hostname (e.g. "Live preview") */
+  liveLabel?: string;
   repoUrl?: string;
   showRepoLink?: boolean;
   category: Exclude<PortfolioCategory, "All">;
@@ -46,6 +48,12 @@ export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
 ];
 
 /**
+ * Single source of truth for Earthlink's temporary preview URL.
+ * Replace this constant when the final custom domain is live.
+ */
+export const EARTHLINK_PREVIEW_URL = "https://earthlink-psi.vercel.app";
+
+/**
  * Add new real client case studies at the top of PORTFOLIO_PROJECTS with `isDemo: false`.
  */
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
@@ -61,11 +69,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     url: "https://zcomnetworks.com.pk/",
     repoUrl: "https://github.com/zainshabbir04/zcom-networks",
     showRepoLink: false,
-    image: "/portfolio/zcom-networks/04_fiber.jpg",
+    image: "/portfolio/zcom-networks-home.webp",
     gallery: [
       {
-        src: "/portfolio/zcom-networks/04_fiber.jpg",
-        caption: "Metro Optical Fiber Backbone",
+        src: "/portfolio/zcom-networks-home.webp",
+        caption: "Live Homepage — zcomnetworks.com.pk",
       },
       {
         src: "/portfolio/zcom-networks/02_about.jpg",
@@ -76,8 +84,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
         caption: "Network Infrastructure & Switching",
       },
       {
-        src: "/portfolio/zcom-networks.jpg",
-        caption: "Live Website — zcomnetworks.com.pk",
+        src: "/portfolio/zcom-networks/04_fiber.jpg",
+        caption: "Metro Optical Fiber Backbone",
       },
     ],
     client: "Z COM Networks Private Limited",
@@ -110,13 +118,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Enterprise telecom website for Earthlink Broadband showcasing Dedicated Internet Access (DIA), optical fiber, MPLS VPNs, and Managed IT services.",
     summary:
       "Built an enterprise-focused digital presence for Earthlink Broadband (Pvt.) Ltd. to communicate its carrier-grade optical fiber network, 1:1 symmetrical Dedicated Internet Access (DIA), Point-to-Point connectivity, MPLS VPNs, and Cloud & Managed IT solutions.",
-    url: "https://earthlink-psi.vercel.app",
+    url: EARTHLINK_PREVIEW_URL,
+    liveLabel: "Live preview",
     repoUrl: "https://github.com/zainshabbir04/Earthlink",
     showRepoLink: false,
-    image: "/portfolio/earthlink-broadband.jpg",
+    image: "/portfolio/earthlink-broadband-home.webp",
     gallery: [
       {
-        src: "/portfolio/earthlink-broadband.jpg",
+        src: "/portfolio/earthlink-broadband-home.webp",
         caption: "Live Homepage — Enterprise Fiber",
       },
       {
@@ -133,7 +142,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       },
     ],
     client: "Earthlink Broadband (Pvt.) Ltd.",
-    timeline: "Delivered — Live on Vercel",
+    timeline: "Delivered — Live Preview",
     technologies: ["Next.js", "TypeScript", "Three.js", "GSAP", "Tailwind CSS"],
     objectives: [
       "Showcase carrier-grade optical fiber and enterprise connectivity infrastructure.",
@@ -149,7 +158,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Optimized layout responsiveness and page speed for enterprise visitors.",
     ],
     outcomes: [
-      "Live production web presence deployed at earthlink-psi.vercel.app.",
+      "Live production preview ready for custom domain connection.",
     ],
     visualTheme: "b2b-portal",
   },
@@ -165,10 +174,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     url: "https://asgharengineeringworks.com",
     repoUrl: "https://github.com/zainshabbir04/asgharengineeringworks",
     showRepoLink: false,
-    image: "/portfolio/asghar-engineering-works.jpg",
+    image: "/portfolio/asghar-engineering-works-home.webp",
     gallery: [
       {
-        src: "/portfolio/asghar-engineering-works.jpg",
+        src: "/portfolio/asghar-engineering-works-home.webp",
         caption: "Live Homepage — Industrial Engineering",
       },
       {
@@ -213,10 +222,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     url: "https://rangerosh.com",
     repoUrl: "https://github.com/zainshabbir04/rangeroshecommercestore",
     showRepoLink: false,
-    image: "/portfolio/rang-e-rosh-ecommerce.jpg",
+    image: "/portfolio/rang-e-rosh-home.webp",
     gallery: [
       {
-        src: "/portfolio/rang-e-rosh/01_home.jpg",
+        src: "/portfolio/rang-e-rosh-home.webp",
         caption: "Luxury Storefront Homepage",
       },
       {
