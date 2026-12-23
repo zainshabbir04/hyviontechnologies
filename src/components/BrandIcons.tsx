@@ -9,7 +9,6 @@
   Search,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Terminal,
   Zap,
 } from "lucide-react";
@@ -243,7 +242,7 @@ export function TechBrandIcon({
   }
 
   if (key.includes("gsap") || key.includes("three")) {
-    return <Sparkles className={cn("text-[#168BFF] shrink-0", className)} aria-hidden="true" />;
+    return <Layers className={cn("text-[#168BFF] shrink-0", className)} aria-hidden="true" />;
   }
 
   return <Code2 className={cn("text-[#168BFF] shrink-0", className)} aria-hidden="true" />;

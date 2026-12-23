@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Check, Search, ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, Search, ShoppingBag } from "lucide-react";
 import { WEBSITE_PACKAGES } from "@/data/pricing";
 import { cn } from "@/lib/utils";
 
@@ -507,7 +507,7 @@ export function ClimbSearchScene({ isActive, reducedMotion }: HeroSceneProps) {
               Your Business Website
             </p>
             <span className="inline-flex items-center gap-1 rounded-full bg-[#00D9FF]/20 px-2 py-0.5 font-mono text-[9px] font-semibold text-[#00D9FF] shrink-0">
-              <Sparkles className="h-2.5 w-2.5" />
+              <Check className="h-2.5 w-2.5" />
               Structured SEO
             </span>
           </div>
