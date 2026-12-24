@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SITE_CONFIG } from "@/data/site";
 import { GENERAL_FAQS } from "@/data/faq";
 import { PricingExperience } from "@/components/PricingExperience";
@@ -58,16 +59,48 @@ export default function PricingPage() {
       />
 
       {/* Hero Banner */}
-      <section className="bg-navy-mesh pt-32 pb-20 sm:pt-40 sm:pb-24 text-white border-b border-[#8EDBFF]/15">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl space-y-5">
+      <section className="relative overflow-hidden bg-[#06162D] pt-32 pb-20 sm:pt-40 sm:pb-24 text-white border-b border-[#8EDBFF]/15">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <Image
+            src="/hero/pricing-banner.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[74%_center] sm:object-right lg:object-center opacity-85"
+          />
+          <div
+            className="hidden lg:block absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(95deg, rgba(6,22,45,0.86) 0%, rgba(6,22,45,0.68) 44%, rgba(6,22,45,0.18) 78%, rgba(6,22,45,0.32) 100%)",
+            }}
+          />
+          <div
+            className="lg:hidden absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(6,22,45,0.78) 0%, rgba(6,22,45,0.60) 55%, rgba(6,22,45,0.84) 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(6,22,45,0.45) 0%, transparent 22%, transparent 80%, rgba(6,22,45,0.88) 100%)",
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-2xl space-y-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8EDBFF]">
               Pricing &amp; Packages
             </p>
             <h1 className="text-3xl font-semibold sm:text-5xl leading-[1.12]">
               Clear Starting Rates for Websites, E-commerce &amp; Growth
             </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-[#8EDBFF]/85">
+            <p className="text-base sm:text-lg leading-relaxed text-[#E6F7FF]/88">
               Compare packages and service ranges in PKR or USD before we scope your exact deliverables. No hidden retainer lock-ins.
             </p>
           </Reveal>
