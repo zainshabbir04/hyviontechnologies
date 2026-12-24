@@ -26,7 +26,7 @@ export function BrandLogo({
     >
       <Image
         src="/brand/hyvion-logo.png"
-        alt="Hyvion Technologies"
+        alt="Hyvion Technologies logo"
         width={360}
         height={199}
         priority={priority}

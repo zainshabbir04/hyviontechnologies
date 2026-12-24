@@ -19,11 +19,21 @@ import { CTASection } from "@/components/CTASection";
 import { SERVICES } from "@/data/services";
 import { GENERAL_FAQS } from "@/data/faq";
 import { CLIENT_TESTIMONIALS } from "@/data/testimonials";
+import { getServicePricingBySlug } from "@/data/pricing";
 import {
   PROOF_STRIP_ITEMS,
   SITE_CONFIG,
   WHY_CHOOSE_ITEMS,
 } from "@/data/site";
+
+function formatStartingPrice(slug: string): string | null {
+  const item = getServicePricingBySlug(slug);
+  if (!item) return null;
+  const pkrMin = item.price.pkr.split("–")[0].trim();
+  const usdMin = item.price.usd.split("–")[0].trim();
+  const suffix = item.price.cadence === "monthly" ? "/mo" : "";
+  return `Starting from ${pkrMin}${suffix} (${usdMin}${suffix})`;
+}
 
 const HOME_TITLE = "Hyvion Technologies | Custom Websites, Shopify & SEO Agency";
 const HOME_DESCRIPTION =
@@ -300,9 +310,18 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="pt-2 border-t border-[#8EDBFF]/15 flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-mono text-xs text-[#8EDBFF]/75">
-                      {webDev.category}
-                    </span>
+                    {formatStartingPrice(webDev.slug) ? (
+                      <Link
+                        href="/pricing"
+                        className="inline-flex min-h-[44px] items-center font-mono text-xs text-[#00D9FF] hover:text-white transition-colors"
+                      >
+                        {formatStartingPrice(webDev.slug)}
+                      </Link>
+                    ) : (
+                      <span className="font-mono text-xs text-[#8EDBFF]/75">
+                        {webDev.category}
+                      </span>
+                    )}
                     <Link
                       href={`/services/${webDev.slug}`}
                       className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#8EDBFF] hover:text-white transition-colors"
@@ -338,7 +357,15 @@ export default function HomePage() {
                       ))}
                     </ul>
                   </div>
-                  <div className="pt-2 border-t border-[#06162D]/10">
+                  <div className="pt-2 border-t border-[#06162D]/10 flex flex-wrap items-center justify-between gap-3">
+                    {formatStartingPrice(ecommerce.slug) && (
+                      <Link
+                        href="/pricing"
+                        className="inline-flex min-h-[44px] items-center font-mono text-xs font-medium text-[#0B5CC2] hover:text-[#06162D] transition-colors"
+                      >
+                        {formatStartingPrice(ecommerce.slug)}
+                      </Link>
+                    )}
                     <Link
                       href={`/services/${ecommerce.slug}`}
                       className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0B5CC2] hover:text-[#06162D] transition-colors"
@@ -370,11 +397,29 @@ export default function HomePage() {
                       <h3 className="text-sm sm:text-lg font-semibold text-[#06162D] group-hover:text-[#0B5CC2] transition-colors truncate sm:whitespace-normal">
                         {service.title}
                       </h3>
+                      {formatStartingPrice(service.slug) && (
+                        <Link
+                          href="/pricing"
+                          className="sm:hidden inline-block font-mono text-xs text-[#0B5CC2]"
+                        >
+                          {formatStartingPrice(service.slug)}
+                        </Link>
+                      )}
                     </div>
                   </div>
-                  <p className="hidden sm:block lg:col-span-5 text-sm leading-relaxed text-[#06162D]/78">
-                    {service.shortDescription}
-                  </p>
+                  <div className="hidden sm:block lg:col-span-5 space-y-1">
+                    <p className="text-sm leading-relaxed text-[#06162D]/78">
+                      {service.shortDescription}
+                    </p>
+                    {formatStartingPrice(service.slug) && (
+                      <Link
+                        href="/pricing"
+                        className="inline-block font-mono text-xs font-medium text-[#0B5CC2] hover:text-[#06162D] transition-colors"
+                      >
+                        {formatStartingPrice(service.slug)}
+                      </Link>
+                    )}
+                  </div>
                   <div className="lg:col-span-3 flex lg:justify-end shrink-0">
                     <Link
                       href={`/services/${service.slug}`}

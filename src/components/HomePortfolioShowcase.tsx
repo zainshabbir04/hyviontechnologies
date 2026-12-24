@@ -159,8 +159,11 @@ function ProjectCardVisual({ project }: { project: PortfolioProject }) {
       </span>
 
       {slideCount > 1 && (
-        <span className="pointer-events-none absolute right-3 top-3 rounded-md bg-[#06162D]/85 px-2.5 py-1 font-mono text-xs font-medium tracking-wider text-[#E6F7FF] border border-[#8EDBFF]/25 backdrop-blur-md">
-          {String(safeIndex + 1).padStart(2, "0")} /{" "}
+        <span
+          aria-label={`Screenshot ${safeIndex + 1} of ${slideCount} for ${project.title}`}
+          className="pointer-events-none absolute right-3 top-3 rounded-md bg-[#06162D]/85 px-2.5 py-1 font-mono text-xs font-medium tracking-wider text-[#E6F7FF] border border-[#8EDBFF]/25 backdrop-blur-md"
+        >
+          Screen {String(safeIndex + 1).padStart(2, "0")} /{" "}
           {String(slideCount).padStart(2, "0")}
         </span>
       )}
